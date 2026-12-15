@@ -9,6 +9,10 @@ frontend/pdf_export.php) und wurde als eigenständiges Addon ausgegliedert
 Einstellungen → Optionen → Anzeigen/Darstellung sichtbar aktiviert/
 deaktiviert werden kann.
 
+## Version 1.1.1
+
+- PdfExporter.php 1.12.1: Die Aufrufe von imagedestroy() in pdfGdImageToRaw() entfallen (unset statt dessen). Seit PHP 8.0 sind GD-Bilder Objekte und werden automatisch freigegeben; ab PHP 8.5 ist imagedestroy() veraltet und würde Deprecated-Meldungen erzeugen.
+
 ## Version 1.1.0
 
 - Eigene Sprachdateien ergänzt (addon/pdf-export/lang/de.php + en.php). Bei genauerer Prüfung waren 3 der zuvor als "geteilt" eingestuften Sprachschlüssel doch addon-exklusiv (keine echte Verwendung außerhalb dieses Addons): liga_col_nr, liga_pdf_footer, h2h_pdf_renamed_note - aus lang/frontend/*.php verschoben (siehe dortiger Core-Changelog-Eintrag 1.49.0). pdf_export.php ruft jetzt beim Laden explizit addonManager()->loadLanguages('pdf-export') auf, da dieses Addon bewusst NICHT über frontend_handlers/bootFrontend() geladen wird (siehe Version 1.0.0 unten) und loadLanguages() sonst nie automatisch aufgerufen würde.

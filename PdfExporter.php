@@ -9,7 +9,7 @@ final class PdfExporter
 /**
  * Project: LMOnext
  * Filename: addon/pdf-export/PdfExporter.php
- * Fileversion: 1.12.0
+ * Fileversion: 1.12.1
  *
  * PHP version 8.2
  *
@@ -449,15 +449,15 @@ public static function pdfInlineSvgClassStyles(string $svg) : string
 /**
  * Zerlegt ein bereits geladenes GD-Bild (imagecreatefrom...()) in rohe
  * RGB+Alpha-Pixeldaten für die PDF-Einbettung (gemeinsame Hilfsfunktion für
- * PNG/GIF und für per rsvg-convert gerasterte SVGs). Zerstört das
- * GD-Bild-Handle am Ende.
+ * PNG/GIF und für per rsvg-convert gerasterte SVGs). Gibt das
+ * GD-Bild am Ende frei (unset; imagedestroy() ist seit PHP 8.0 wirkungslos und ab PHP 8.5 veraltet).
  */
 public static function pdfGdImageToRaw($img) : ?array
 {
     $w = imagesx($img);
     $h = imagesy($img);
     if ($w <= 0 || $h <= 0 || $w * $h > 4_000_000) {
-        imagedestroy($img);
+        unset($img);
         return null; // unplausibel/zu groß -> lieber weglassen als eine sehr große PDF-Datei zu bauen
     }
     imagesavealpha($img, true);
@@ -471,7 +471,7 @@ public static function pdfGdImageToRaw($img) : ?array
             $alpha .= chr((int)round((127 - $a) / 127 * 255));
         }
     }
-    imagedestroy($img);
+    unset($img);
     return [
         'mode'      => 'raw',
         'widthPx'   => $w,
