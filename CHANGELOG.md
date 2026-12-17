@@ -9,6 +9,10 @@ frontend/pdf_export.php) und wurde als eigenständiges Addon ausgegliedert
 Einstellungen → Optionen → Anzeigen/Darstellung sichtbar aktiviert/
 deaktiviert werden kann.
 
+## Version 1.1.2
+
+- homepage in addon.json zeigt auf die umbenannte GitHub-Organisation (github.com/lmonext/...), damit der Update-Check im Addon-Manager Releases ohne Umweg über die alte Adresse findet (addon.json).
+
 ## Version 1.1.1
 
 - PdfExporter.php 1.12.1: Die Aufrufe von imagedestroy() in pdfGdImageToRaw() entfallen (unset statt dessen). Seit PHP 8.0 sind GD-Bilder Objekte und werden automatisch freigegeben; ab PHP 8.5 ist imagedestroy() veraltet und würde Deprecated-Meldungen erzeugen.
